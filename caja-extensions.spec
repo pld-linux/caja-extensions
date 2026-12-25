@@ -5,11 +5,12 @@ Version:	1.28.0
 Release:	2
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
+#Source0Download: https://github.com/mate-desktop/caja-extensions/releases
+Source0:	https://github.com/mate-desktop/caja-extensions/releases/download/v%{version}/%{name}-%{version}.tar.xz
 # Source0-md5:	364a23d43d4b10020448ec1f192497c0
 URL:		https://wiki.mate-desktop.org/mate-desktop/components/caja-extensions/
 BuildRequires:	autoconf >= 2.53
-BuildRequires:	automake >= 1:1.9
+BuildRequires:	automake >= 1:1.11
 BuildRequires:	caja-devel >= 1.21.3
 BuildRequires:	dbus-devel >= 1.0.2
 BuildRequires:	dbus-glib-devel >= 0.60
@@ -28,9 +29,9 @@ BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 1.592
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
-Requires:	caja >= 1.21.3
-Requires:	glib2 >= 1:2.50.0
-Requires:	gtk+3 >= 3.22
+Requires:	caja%{?_isa} >= 1.21.3
+Requires:	glib2%{?_isa} >= 1:2.50.0
+Requires:	gtk+3%{?_isa} >= 3.22
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -42,7 +43,8 @@ Rozszerzenia dla zarządcy plików Caja ze środowiska MATE.
 %package -n caja-extension-av
 Summary:	Audio/video properties extension for Caja (MATE file manager)
 Summary(pl.UTF-8):	Rozszerzenie własności audio/wideo dla zarządcy plików Caja ze środowiska MATE
-Requires:	%{name} = %{version}-%{release}
+Group:		X11/Applications
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description -n caja-extension-av
 Audio/video (Totem) properties extension for Caja (MATE file manager).
@@ -54,9 +56,10 @@ plików Caja ze środowiska MATE.
 %package -n caja-extension-gksu
 Summary:	gksu extension for Caja (MATE file manager)
 Summary(pl.UTF-8):	Rozszerzenie gksu dla zarządcy plików Caja ze środowiska MATE
-Requires:	gksu
+Group:		X11/Applications
 Requires(post,postun):	glib2 >= 1:2.50.0
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	gksu
 Obsoletes:	mate-file-manager-extension-gksu < 1.8.0
 
 %description -n caja-extension-gksu
@@ -70,7 +73,8 @@ odgałęzienie rozszerzenia nautilus-gksu.
 %package -n caja-extension-image-converter
 Summary:	Caja (MATE file manager) extension to mass resize or rotate images
 Summary(pl.UTF-8):	Rozszerzenie zarządcy plików Caja pozwalające masowo zmieniać rozmiar i obracać pliki graficzne
-Requires:	%{name} = %{version}-%{release}
+Group:		X11/Applications
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 Requires:	ImageMagick
 Suggests:	ImageMagick-coder-jpeg
 Suggests:	ImageMagick-coder-jpeg2
@@ -95,9 +99,10 @@ Nautilus-Image-Converter.
 %package -n caja-extension-open-terminal
 Summary:	open-terminal extension for Caja (MATE file manager)
 Summary(pl.UTF-8):	Rozszerzenie open-terminal dla zarządcy plików Caja ze środowiska MATE
+Group:		X11/Applications
 Requires(post,postun):	glib2 >= 1:2.50.0
-Requires:	%{name} = %{version}-%{release}
-Requires:	mate-desktop-libs >= 1.17.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	mate-desktop-libs%{?_isa} >= 1.17.0
 Requires:	mate-terminal
 Obsoletes:	mate-file-manager-extension-open-terminal < 1.8.0
 
@@ -116,10 +121,11 @@ Jest to odgałęzienie rozszerzenia nautilus-open-terminal.
 %package -n caja-extension-sendto
 Summary:	Caja context menu for sending files
 Summary(pl.UTF-8):	Menu kontekstowe zarządcy plików Caja do wysyłania plików
+Group:		X11/Applications
 Requires(post,postun):	glib2 >= 1:2.50.0
-Requires:	%{name} = %{version}-%{release}
-Requires:	dbus-glib >= 0.60
-Requires:	dbus-libs >= 1.0.2
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	dbus-glib%{?_isa} >= 0.60
+Requires:	dbus-libs%{?_isa} >= 1.0.2
 Suggests:	caja-extension-sendto-burn
 Suggests:	caja-extension-sendto-emailclient
 Suggests:	caja-extension-sendto-gajim
@@ -140,8 +146,9 @@ programu nautilus-sendto z GNOME.
 %package -n caja-extension-sendto-burn
 Summary:	caja-extension-sendto CD/DVD Creator plugin
 Summary(pl.UTF-8):	Wtyczka caja-extension-sendto dla kreatora CD/DVD
+Group:		X11/Applications
 Requires:	brasero
-Requires:	caja-extension-sendto = %{version}-%{release}
+Requires:	caja-extension-sendto%{?_isa} = %{version}-%{release}
 Obsoletes:	mate-file-manager-sendto-burn < 1.8.0
 
 %description -n caja-extension-sendto-burn
@@ -155,7 +162,8 @@ CD/DVD (Brasero).
 %package -n caja-extension-sendto-emailclient
 Summary:	caja-extension-sendto e-mail client plugin
 Summary(pl.UTF-8):	Wtyczka caja-extension-sendto dla klienta poczty elektronicznej
-Requires:	caja-extension-sendto = %{version}-%{release}
+Group:		X11/Applications
+Requires:	caja-extension-sendto%{?_isa} = %{version}-%{release}
 Obsoletes:	mate-file-manager-sendto-emailclient < 1.8.0
 
 %description -n caja-extension-sendto-emailclient
@@ -171,8 +179,9 @@ Thunderbird/Icedove, Seamonkey/Iceape, Sylpheed/Claws Mail, Anjal.
 %package -n caja-extension-sendto-gajim
 Summary:	caja-extension-sendto Gajim plugin
 Summary(pl.UTF-8):	Wtyczka caja-extension-sendto dla Gajima
-Requires:	caja-extension-sendto = %{version}-%{release}
-Requires:	dbus >= 1.0.2
+Group:		X11/Applications
+Requires:	caja-extension-sendto%{?_isa} = %{version}-%{release}
+Requires:	dbus%{?_isa} >= 1.0.2
 Requires:	gajim >= 0.10.1
 Obsoletes:	mate-file-manager-sendto-gajim < 1.8.0
 
@@ -185,7 +194,8 @@ Wtyczka caja-extension-sendto do wysyłania plików poprzez Gajima.
 %package -n caja-extension-sendto-pidgin
 Summary:	caja-extension-sendto Pidgin plugin
 Summary(pl.UTF-8):	Wtyczka caja-extension-sendto dla Pidgina
-Requires:	caja-extension-sendto = %{version}-%{release}
+Group:		X11/Applications
+Requires:	caja-extension-sendto%{?_isa} = %{version}-%{release}
 Requires:	pidgin >= 2.0
 Obsoletes:	mate-file-manager-sendto-pidgin < 1.8.0
 
@@ -198,9 +208,10 @@ Wtyczka caja-extension-sendto do wysyłania plików poprzez Pidgina.
 %package -n caja-extension-sendto-upnp
 Summary:	caja-extension-sendto UPnP media server plugin
 Summary(pl.UTF-8):	Wtyczka caja-extension-sendto dla serwera multimediów UPnP
-Requires:	caja-extension-sendto = %{version}-%{release}
+Group:		X11/Applications
+Requires:	caja-extension-sendto%{?_isa} = %{version}-%{release}
 Requires:	gupnp-tools
-Requires:	gupnp1.6 >= 1.6
+Requires:	gupnp1.6%{?_isa} >= 1.6
 Obsoletes:	mate-file-manager-sendto-upnp < 1.8.0
 
 %description -n caja-extension-sendto-upnp
@@ -215,8 +226,8 @@ Summary:	Header files for caja-sendto extensions
 Summary(pl.UTF-8):	Pliki nagłówkowe dla rozszerzeń caja-sendto
 Group:		Development/Libraries
 # doesn't require base
-Requires:	glib2-devel >= 1:2.50.0
-Requires:	gtk+3-devel >= 3.22
+Requires:	glib2-devel%{?_isa} >= 1:2.50.0
+Requires:	gtk+3-devel%{?_isa} >= 3.22
 Obsoletes:	mate-file-manager-sendto-devel < 1.8.0
 
 %description -n caja-extension-sendto-devel
@@ -242,7 +253,8 @@ Dokumentacja API caja-sendto.
 %package -n caja-extension-share
 Summary:	Share extension for Caja (MATE file manager)
 Summary(pl.UTF-8):	Rozszerzenie share dla zarządcy plików Caja ze środowiska MATE
-Requires:	%{name} = %{version}-%{release}
+Group:		X11/Applications
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 Requires:	samba-client
 Obsoletes:	mate-file-manager-extension-share < 1.8.0
 
@@ -260,7 +272,8 @@ dostępne z dowolnego systemu operacyjnego.
 %package -n caja-extension-wallpaper
 Summary:	Set as wallpaper extension for Caja (MATE file manager)
 Summary(pl.UTF-8):	Rozszerzenie ustawiania jako tapety dla zarządcy plików Caja ze środowiska MATE
-Requires:	%{name} = %{version}-%{release}
+Group:		X11/Applications
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description -n caja-extension-wallpaper
 Caja wallpaper extension allows you to set a file as MATE wallpaper.
@@ -272,7 +285,8 @@ jako tapetę w środowisku MATE.
 %package -n caja-extension-xattr-tags
 Summary:	Xattr tags extension for Caja (MATE file manager)
 Summary(pl.UTF-8):	Rozszerzenie xattr tags dla zarządcy plików Caja ze środowiska MATE
-Requires:	%{name} = %{version}-%{release}
+Group:		X11/Applications
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description -n caja-extension-xattr-tags
 Xattr tags extension for Caja (MATE file manager).
@@ -345,39 +359,39 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -n caja-extension-av
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-av.so
+%{_libdir}/caja/extensions-2.0/libcaja-av.so
 %{_datadir}/caja/extensions/libcaja-av.caja-extension
 
 %files -n caja-extension-gksu
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-gksu.so
+%{_libdir}/caja/extensions-2.0/libcaja-gksu.so
 %{_datadir}/caja/extensions/libcaja-gksu.caja-extension
 
 %files -n caja-extension-image-converter
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-image-converter.so
+%{_libdir}/caja/extensions-2.0/libcaja-image-converter.so
 %{_datadir}/caja/extensions/libcaja-image-converter.caja-extension
 
 %files -n caja-extension-open-terminal
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-open-terminal.so
+%{_libdir}/caja/extensions-2.0/libcaja-open-terminal.so
 %{_datadir}/glib-2.0/schemas/org.mate.caja-open-terminal.gschema.xml
 %{_datadir}/caja/extensions/libcaja-open-terminal.caja-extension
 
 %files -n caja-extension-sendto
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/caja-sendto
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-sendto.so
+%{_libdir}/caja/extensions-2.0/libcaja-sendto.so
 %dir %{_libdir}/caja-sendto
 %dir %{_libdir}/caja-sendto/plugins
-%attr(755,root,root) %{_libdir}/caja-sendto/plugins/libnstremovable_devices.so
+%{_libdir}/caja-sendto/plugins/libnstremovable_devices.so
 %{_datadir}/glib-2.0/schemas/org.mate.Caja.Sendto.gschema.xml
 %{_datadir}/caja/extensions/libcaja-sendto.caja-extension
 %{_mandir}/man1/caja-sendto.1*
 
 %files -n caja-extension-sendto-burn
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja-sendto/plugins/libnstburn.so
+%{_libdir}/caja-sendto/plugins/libnstburn.so
 
 %files -n caja-extension-sendto-emailclient
 %defattr(644,root,root,755)
@@ -386,15 +400,15 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -n caja-extension-sendto-gajim
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja-sendto/plugins/libnstgajim.so
+%{_libdir}/caja-sendto/plugins/libnstgajim.so
 
 %files -n caja-extension-sendto-pidgin
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja-sendto/plugins/libnstpidgin.so
+%{_libdir}/caja-sendto/plugins/libnstpidgin.so
 
 %files -n caja-extension-sendto-upnp
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja-sendto/plugins/libnstupnp.so
+%{_libdir}/caja-sendto/plugins/libnstupnp.so
 
 %files -n caja-extension-sendto-devel
 %defattr(644,root,root,755)
@@ -407,16 +421,16 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -n caja-extension-share
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-share.so
+%{_libdir}/caja/extensions-2.0/libcaja-share.so
 %{_datadir}/caja-extensions/share-dialog.ui
 %{_datadir}/caja/extensions/libcaja-share.caja-extension
 
 %files -n caja-extension-wallpaper
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-wallpaper.so
+%{_libdir}/caja/extensions-2.0/libcaja-wallpaper.so
 %{_datadir}/caja/extensions/libcaja-wallpaper.caja-extension
 
 %files -n caja-extension-xattr-tags
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-xattr-tags.so
+%{_libdir}/caja/extensions-2.0/libcaja-xattr-tags.so
 %{_datadir}/caja/extensions/libcaja-xattr-tags.caja-extension
